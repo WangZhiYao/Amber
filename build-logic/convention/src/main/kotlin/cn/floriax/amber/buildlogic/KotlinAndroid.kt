@@ -16,7 +16,9 @@ import org.gradle.kotlin.dsl.dependencies
 internal fun Project.configureKotlinAndroid() {
     extensions.configure<LibraryExtension> {
         compileSdk {
-            version = release(AppConfig.COMPILE_SDK)
+            version = release(AppConfig.COMPILE_SDK) {
+                minorApiLevel = AppConfig.COMPILE_SDK_MINOR
+            }
         }
 
         defaultConfig {
@@ -51,7 +53,9 @@ internal fun Project.configureKotlinAndroidApplication() {
         namespace = AppConfig.APPLICATION_ID
 
         compileSdk {
-            version = release(AppConfig.COMPILE_SDK)
+            version = release(AppConfig.COMPILE_SDK) {
+                minorApiLevel = AppConfig.COMPILE_SDK_MINOR
+            }
         }
 
         defaultConfig {

@@ -22,7 +22,18 @@ object AppConfig {
 
     // --- SDK levels ---
 
+    /** Major API level to compile against: the "37" of android-37.2. */
     const val COMPILE_SDK = 37
+
+    /**
+     * Minor API level to compile against: the ".2" of android-37.2.
+     *
+     * Kept in sync with what the Compose BOM requires, e.g. Compose 1.13.0
+     * (BOM 2026.11.01) needs compileSdk 37.1+; android-37.2 is the installed
+     * platform that satisfies it.
+     */
+    const val COMPILE_SDK_MINOR = 2
+
     const val MIN_SDK = 28
     const val TARGET_SDK = 37
 
