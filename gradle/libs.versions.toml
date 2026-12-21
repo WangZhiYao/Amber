@@ -16,7 +16,7 @@ hilt = "2.61"
 javax-inject = "1"
 
 # AndroidX
-androidx-core = "1.19.1"
+androidx-core = "1.20.0"
 lifecycle = "2.11.0"
 navigation3 = "1.2.0"
 room = "2.8.5"
