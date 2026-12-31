@@ -17,8 +17,34 @@ object AppConfig {
 
     const val APPLICATION_ID = "cn.floriax.amber"
 
-    const val VERSION_CODE = 1
-    const val VERSION_NAME = "1.0"
+    /**
+     * User-facing version in `major.minor.patch` form.
+     *
+     * [VERSION_CODE] is derived from this value, so this is the only version
+     * field to edit when cutting a release (e.g. 1.0.0 -> 1.2.3, 2.0.0).
+     */
+    const val VERSION_NAME = "1.0.0"
+
+    /**
+     * Numeric version code derived from [VERSION_NAME]:
+     * `major * 10_000 + minor * 100 + patch`.
+     *
+     * 1.0.0 -> 10000, 1.2.3 -> 10203, 2.0.0 -> 20000.
+     * Minor and patch each get a two-digit slot, so they must stay within
+     * 0..99; bump the major version instead of overflowing them.
+     */
+    val VERSION_CODE: Int = run {
+        val parts = VERSION_NAME.split(".")
+        require(parts.size == 3 && parts.all { it.toIntOrNull() != null }) {
+            "VERSION_NAME must be in major.minor.patch form, was: $VERSION_NAME"
+        }
+        val (major, minor, patch) = parts.map(String::toInt)
+        require(major >= 1 && minor in 0..99 && patch in 0..99) {
+            "VERSION_NAME components out of range for the versionCode scheme " +
+                    "(major >= 1, minor and patch 0..99), was: $VERSION_NAME"
+        }
+        major * 10_000 + minor * 100 + patch
+    }
 
     // --- SDK levels ---
 

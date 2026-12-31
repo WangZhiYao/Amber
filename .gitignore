@@ -18,6 +18,18 @@ generated/
 # Local configuration file (sdk path, etc)
 local.properties
 
+# Android Studio "Generate Signed APK" output directory
+app/release/
+
+# Release signing material — never commit
+keystore.properties
+*.jks
+*.keystore
+*.p12
+
+# Local secrets
+SONAR_TOKEN
+
 # Eclipse project files
 .classpath
 .project
